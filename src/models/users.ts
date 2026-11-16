@@ -52,7 +52,8 @@ export const loginZSchema = z.object({
 const userSchema = new Schema<IUser>(
     {
         name: { type: String, required: true },
-        email: { type: String, required: true, lowercase: true, trim: true },
+        email: { type: String, required: true, lowercase: true, trim: true, unique: true },
+        // unique tells MongoDB to create a unique index on the email field
         passwordHash: { type: String, required: true },
     },
     { timestamps: true }

@@ -1,0 +1,59 @@
+@endpoint = http://localhost:3000/api/v1
+
+### TEST 1: Successful registration (Expected 201)
+POST {{endpoint}}/auth/register HTTP/1.1
+content-type: application/json
+
+{
+    "name": "Camila",
+    "email": "test@example.com",
+    "password": "password123"
+}
+
+###
+
+### TEST 2: Duplicate email (Expected 409)
+POST {{endpoint}}/auth/register HTTP/1.1
+content-type: application/json
+
+{
+    "name": "Camila",
+    "email": "test@example.com",
+    "password": "password123"
+}
+
+###
+
+### TEST 3: Empty name (Expected 400)
+POST {{endpoint}}/auth/register HTTP/1.1
+content-type: application/json
+
+{
+    "name": "",
+    "email": "emptyname@example.com",
+    "password": "password123"
+}
+
+###
+
+### TEST 4: Invalid email (Expected 400)
+POST {{endpoint}}/auth/register HTTP/1.1
+content-type: application/json
+
+{
+    "name": "Camila",
+    "email": "notanemail",
+    "password": "password123"
+}
+
+###
+
+### TEST 5: Password too short (Expected 400)
+POST {{endpoint}}/auth/register HTTP/1.1
+content-type: application/json
+
+{
+    "name": "Camila",
+    "email": "shortpassword@example.com",
+    "password": "123"
+}

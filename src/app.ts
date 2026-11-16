@@ -1,5 +1,6 @@
 import './config/env';
 import express, {Application, Request, Response} from "express" ;
+import authRoutes from './routes/auth';
 import carRoutes from './routes/cars';
 import { authenticateKey } from './middleware/auth.middleware';
 import { logRequest } from "./middleware/logger.middleware";
@@ -11,10 +12,12 @@ console.log('Before Express:', process.env.NODE_ENV);
 
 const app: Application = express();
 
+app.use(express.json());
+
+app.use('/api/v1/auth', authRoutes);
+// ... the rest of app.ts
 
 console.log('Express environment:', app.get('env'));
-
-app.use(express.json());
 
 // temp
 app.get("/pong", (_req: Request, _res: Response) => {
