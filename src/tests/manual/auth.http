@@ -57,3 +57,30 @@ content-type: application/json
     "email": "shortpassword@example.com",
     "password": "123"
 }
+
+### TEST 6: Successful login
+POST {{endpoint}}/auth/login HTTP/1.1
+content-type: application/json
+
+{
+    "email": "test@example.com",
+    "password": "password123"
+}
+
+### TEST 7: Incorrect password
+POST {{endpoint}}/auth/login HTTP/1.1
+content-type: application/json
+
+{
+    "email": "test@example.com",
+    "password": "wrongpassword"
+}
+
+### TEST 8: User does not exist
+POST {{endpoint}}/auth/login HTTP/1.1
+content-type: application/json
+
+{
+    "email": "nonexistent@example.com",
+    "password": "password123"
+}
