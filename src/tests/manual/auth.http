@@ -59,6 +59,7 @@ content-type: application/json
 }
 
 ### TEST 6: Successful login
+# @name login
 POST {{endpoint}}/auth/login HTTP/1.1
 content-type: application/json
 
@@ -66,6 +67,10 @@ content-type: application/json
     "email": "test@example.com",
     "password": "password123"
 }
+
+###
+
+@accessToken = {{login.response.body.token}}
 
 ### TEST 7: Incorrect password
 POST {{endpoint}}/auth/login HTTP/1.1
@@ -84,3 +89,18 @@ content-type: application/json
     "email": "nonexistent@example.com",
     "password": "password123"
 }
+
+### TEST 9: GET /auth/me WITH TOKEN
+GET {{endpoint}}/auth/me HTTP/1.1
+Authorization: Bearer {{accessToken}}
+
+###
+
+### TEST 10: GET /auth/me WITHOUT TOKEN
+GET {{endpoint}}/auth/me HTTP/1.1
+
+###
+
+### TEST 11: Protected route with token
+GET {{endpoint}}/cars HTTP/1.1
+Authorization: Bearer {{accessToken}}
