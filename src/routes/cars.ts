@@ -12,7 +12,6 @@ router.get('/', carController.getCars);
 router.get('/:id',validate(carParamsSchema),  carController.getCarById);
 router.post('/', authenticateKey, validate(createCarZSchema), carController.createCar);
 router.put('/:id', validate(updateCarZSchema), carController.updateCar);
-router.delete('/:id', carController.deleteCar);
 router.delete('/:id', authenticateJWT, validate(carParamsSchema),
 carController.deleteCar);
 

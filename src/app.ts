@@ -7,10 +7,16 @@ import { logRequest } from "./middleware/logger.middleware";
 import swaggerUi from 'swagger-ui-express';
 import { swaggerSpec } from './config/swagger';
 import { errorHandler } from "./middleware/error.middleware";
+import cors from 'cors';
 
 console.log('Before Express:', process.env.NODE_ENV);
 
 const app: Application = express();
+
+app.use(cors({
+    origin: 'http://localhost:4200',
+    allowedHeaders: ['Content-Type', 'Authorization', 'x-api-key']
+}));
 
 app.use(express.json());
 
@@ -45,7 +51,7 @@ app.get('/bananas', async (_req : Request, res: Response) => {
     });
 });
 
-app.use('/api/v1/cars', authenticateKey, carRoutes);
+app.use('/api/v1/cars', carRoutes);
 
 app.use(errorHandler);
 
